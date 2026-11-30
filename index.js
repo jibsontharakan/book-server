@@ -18,12 +18,18 @@ bookServer.use(router)
 // this is a build-in middleware function in express.it serves static files and is based on server-side
 bookServer.use('/uploads',express.static('./uploads'))
 
-const PORT=process.env.PORT
 
-bookServer.listen(PORT,()=>{
-    console.log(`book-server started running at PORT:${PORT}`);
-})
 
 bookServer.get('/',(req,res)=>{
     res.status(200).send('<h1 style=color:blue>Book-server started running!!!</h1>')
 })
+
+const PORT=process.env.PORT || 3000
+
+if (require.main === module) {
+    bookServer.listen(PORT, () => {
+        console.log(`book-server started running at PORT:${PORT}`)
+    })
+}
+
+module.exports = bookServer
